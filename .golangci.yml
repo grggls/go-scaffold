@@ -1,0 +1,46 @@
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - errcheck       # check for unchecked errors
+    - govet          # report suspicious constructs
+    - ineffassign    # detect unused assignments
+    - staticcheck    # extensive static analysis
+    - unused         # find unused code
+    - bodyclose      # check http response body is closed
+    - exhaustruct    # ensure struct fields are initialized
+    - gochecknoinits # no init() functions
+    - gocritic       # opinionated checks
+    - godot          # check comments end with a period
+    - noctx          # no http.Request without context
+    - nolintlint     # correct nolint directives
+    - prealloc       # slice preallocation suggestions
+    - revive         # fast, configurable linter
+    - wrapcheck      # ensure errors are wrapped when returned
+  settings:
+    govet:
+      enable-all: true
+    revive:
+      rules:
+        - name: exported
+        - name: error-return
+        - name: error-strings
+        - name: error-naming
+        - name: if-return
+        - name: var-naming
+        - name: package-comments
+        - name: range
+        - name: receiver-naming
+        - name: indent-error-flow
+        - name: superfluous-else
+    exhaustruct:
+      exclude:
+        # testing.T has many internal fields not meant to be set directly.
+        - "^testing\\.T$"
+  exclusions:
+    rules:
+      - path: "_test\\.go"
+        linters:
+          - exhaustruct  # test structs are often partially initialized
+          - wrapcheck    # test assertions don't need wrapping
