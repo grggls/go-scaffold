@@ -19,30 +19,27 @@ linters:
     - prealloc       # slice preallocation suggestions
     - revive         # fast, configurable linter
     - wrapcheck      # ensure errors are wrapped when returned
-
-linters-settings:
-  govet:
-    enable-all: true
-
-  revive:
-    rules:
-      - name: exported
-      - name: error-return
-      - name: error-strings
-      - name: error-naming
-      - name: if-return
-      - name: var-naming
-      - name: package-comments
-      - name: range
-      - name: receiver-naming
-      - name: indent-error-flow
-      - name: superfluous-else
-
-  exhaustruct:
-    exclude:
-      # Standard library and well-known types that are intentionally partial.
-      - "^testing\\.T$"
-      - "^slog\\."
+  settings:
+    govet:
+      enable-all: true
+    revive:
+      rules:
+        - name: exported
+        - name: error-return
+        - name: error-strings
+        - name: error-naming
+        - name: if-return
+        - name: var-naming
+        - name: package-comments
+        - name: range
+        - name: receiver-naming
+        - name: indent-error-flow
+        - name: superfluous-else
+    exhaustruct:
+      exclude:
+        # Standard library and well-known types that are intentionally partial.
+        - "^testing\\.T$"
+        - "^slog\\."
 
 issues:
   exclude-rules:
