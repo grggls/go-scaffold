@@ -41,8 +41,8 @@ linters:
         - "^testing\\.T$"
         - "^slog\\."
 
-issues:
-  exclude-rules:
+exclusions:
+  rules:
     - path: "_test\\.go"
       linters:
         - exhaustruct  # test structs are often partially initialized
