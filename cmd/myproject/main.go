@@ -28,7 +28,11 @@ func run() error {
 		level = slog.LevelDebug
 	}
 
-	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: level}))
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
+		Level:       level,
+		AddSource:   false,
+		ReplaceAttr: nil,
+	}))
 	slog.SetDefault(logger)
 
 	slog.Info("GoScaffold starting", "version", version.Version, "port", cfg.Port)

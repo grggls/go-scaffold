@@ -41,9 +41,9 @@ check: ## Run all quality gates (vet, lint, test)
 	$(GO) test -race ./...
 
 dev: ## Set up full development environment
-	$(GO) install golang.org/x/tools/cmd/goimports@latest
-	$(GO) install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
-	$(GO) install golang.org/x/vuln/cmd/govulncheck@latest
+	$(GO) install golang.org/x/tools/cmd/goimports@v0.43.0
+	$(GO) install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.1.6
+	$(GO) install golang.org/x/vuln/cmd/govulncheck@v1.1.4
 	pre-commit install
 
 clean: ## Remove build artifacts
