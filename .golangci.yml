@@ -38,10 +38,9 @@ linters:
       exclude:
         # testing.T has many internal fields not meant to be set directly.
         - "^testing\\.T$"
-
-exclusions:
-  rules:
-    - path: "_test\\.go"
-      linters:
-        - exhaustruct  # test structs are often partially initialized
-        - wrapcheck    # test assertions don't need wrapping
+  exclusions:
+    rules:
+      - path: "_test\\.go"
+        linters:
+          - exhaustruct  # test structs are often partially initialized
+          - wrapcheck    # test assertions don't need wrapping
